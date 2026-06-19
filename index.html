@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professor, eu escolho você... para ir na lousa!</title>
+  <!-- Google Fonts: Retro/Pixel Press Start 2P, and readable Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Full page background with filter -->
+  <div class="bg-route1"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="app-container">
+    <!-- Header Title -->
+    <header class="main-header">
+      <h1 class="pokemon-font-title">Professor: eu escolho você... para ir na lousa!</h1>
+      <h2 class="pokemon-font-subtitle">Turma: 3ºY</h2>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="main-content">
+      
+      <!-- Left Column: Pokédex Input -->
+      <section class="panel-column pokedex-panel" aria-label="Painel da Pokédex">
+        <div class="pokedex-top-lights">
+          <div class="light-blue-large">
+            <div class="light-glare"></div>
+          </div>
+          <div class="light-small red"></div>
+          <div class="light-small yellow"></div>
+          <div class="light-small green"></div>
+        </div>
+        
+        <div class="pokedex-screen-border">
+          <div class="pokedex-screen">
+            <div class="screen-header">
+              <span>LISTA_DE_TREINADORES.TXT</span>
+              <div class="screen-dot"></div>
+            </div>
+            
+            <textarea id="students-input" placeholder="Insira o nome dos alunos aqui (um por linha)...">Ana Beatriz
+Ana Luiza
+Caio
+Cláudio
+Daniel
+Enzo
+Gabriel
+Gabriela
+Giovana
+Giovanne
+Júlia
+Lenny(Letícia)
+Lívia
+Lucas
+Maria Clara
+Max
+Miguel Luís
+Miguel Raboni
+Mirella
+Ryan
+Lucca(Sarah)
+Victor Hugo
+Vinícius
+Vitor Pontes
+Yasmin</textarea>
+            
+            <div class="pokedex-stats">
+              <div>Total: <span id="stat-total" class="stat-num">0</span></div>
+              <div>Restantes: <span id="stat-remaining" class="stat-num">0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pokedex-controls">
+          <div class="control-row">
+            <label class="toggle-container" title="Ativa ou desativa os efeitos sonoros de chiptune retro">
+              <input type="checkbox" id="sound-toggle" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">Som Ativo 🔊</span>
+            </label>
+          </div>
+          
+          <div class="control-row">
+            <label class="toggle-container" title="Remove o aluno sorteado da lista de entrada automaticamente">
+              <input type="checkbox" id="remove-on-draw" checked>
+              <span class="toggle-slider"></span>
+              <span class="toggle-label">Auto-remover 🗑️</span>
+            </label>
+          </div>
+          
+          <!-- Decorative Pokédex elements -->
+          <div class="pokedex-decoration">
+            <div class="black-pad">
+              <div class="pad-btn horizontal"></div>
+              <div class="pad-btn vertical"></div>
+            </div>
+            <div class="aux-buttons">
+              <div class="aux-btn black"></div>
+              <div class="aux-btn yellow"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Center Column: Pokéball & Button -->
+      <section class="panel-column drawing-zone" aria-label="Zona de Sorteio">
+        
+        <div class="pokeball-stage">
+          <!-- Particles and glows will populate here -->
+          <div class="particle-container" id="particle-container"></div>
+          <div class="flash-overlay" id="flash-overlay"></div>
+          
+          <div class="pokeball-wrapper" id="pokeball-wrapper">
+            <div class="pokeball-glow" id="pokeball-glow"></div>
+            <div class="pokeball" id="pokeball">
+              <div class="pokeball-top"></div>
+              <div class="pokeball-bottom"></div>
+              <div class="pokeball-middle-line"></div>
+              <div class="pokeball-button-outer">
+                <div class="pokeball-button-inner" id="pokeball-btn"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Result Text -->
+          <div class="drawn-name-container" id="drawn-name-container">
+            <div class="drawn-name" id="drawn-name"></div>
+          </div>
+        </div>
+
+        <!-- Battle styled Draw Button -->
+        <button id="draw-btn" class="battle-btn">
+          LANÇAR POKEBOLA E SORTEAR! 🎲
+        </button>
+
+        <!-- Retro Battle Dialog Message Box -->
+        <div class="dialog-box">
+          <div class="dialog-text" id="dialog-text">
+            Um sorteador selvagem apareceu! Prepare os alunos!
+          </div>
+          <div class="dialog-arrow"></div>
+        </div>
+      </section>
+
+      <!-- Right Column: PC Box Panel -->
+      <section class="panel-column pc-box-panel" aria-label="Painel de Histórico">
+        <div class="pc-header">
+          <div class="pc-title-bar">
+            <div class="pc-icon">💻</div>
+            <span>SISTEMA DE BOX DE ALUNOS</span>
+          </div>
+          <div class="pc-sub-bar">
+            <span>BOX 1: CAPTURADOS (<span id="stat-captured">0</span>)</span>
+          </div>
+        </div>
+        
+        <div class="pc-screen">
+          <ul id="history-list" class="history-list">
+            <!-- Drawn students list will populate here -->
+          </ul>
+          <div id="history-empty" class="history-empty">
+            Nenhum aluno capturado ainda nesta aula.
+          </div>
+        </div>
+
+        <div class="pc-controls">
+          <button id="clear-btn" class="pc-action-btn delete" title="Libera todos os alunos capturados de volta para a lista">
+            LIBERAR ALUNOS (RESET) 🕊️
+          </button>
+        </div>
+      </section>
+
+    </main>
+    <!-- Footer -->
+    <footer class="main-footer">
+      Desenvolvido por Miguel Luís Borçato | CEMEP
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
